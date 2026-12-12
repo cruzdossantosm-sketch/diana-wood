@@ -21,6 +21,8 @@ import {
   type StoredRecording,
 } from "@/lib/farol/recordings";
 import { five, useFarol, type Contact } from "@/lib/farol/store";
+import { useFarolSync } from "@/lib/farol/sync";
+import { FarolCloudPanel } from "@/components/farol-cloud-panel";
 
 type Phase = "idle" | "live" | "done";
 type GpsState = "idle" | "buscando" | "ok" | "negado" | "falhou";
@@ -304,6 +306,8 @@ export function FarolApp() {
     void beginCapture();
   };
 
+  useFarolSync();
+
   useEffect(() => {
     void useFarol.persist.rehydrate();
     void refreshList();
@@ -569,6 +573,14 @@ function Onboarding({ onReal, onTrain }: { onReal: () => void; onTrain: () => vo
           <button type="button" className={btnGhost} onClick={onTrain}>
             Quero só treinar
           </button>
+          <details className="mt-2">
+            <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted underline">
+              Já uso o Farol em outro celular
+            </summary>
+            <div className="mt-2">
+              <FarolCloudPanel restoreOnly />
+            </div>
+          </details>
         </div>
       </div>
     </Shell>
@@ -750,7 +762,7 @@ function ContactsScreen({
         <h1 className="font-display text-4xl leading-none tracking-widest text-fg">CONTATOS</h1>
       </header>
       <p className="mt-4 text-pretty text-sm text-muted">
-        Estes números recebem o SMS com o mapa. Fica salvo só neste celular. Inclua o DDD.
+        Estes números recebem o SMS com o mapa. Ficam neste celular e numa cópia na sua conta, para recuperar em outro celular. Inclua o DDD.
       </p>
 
       <label className="mt-6 block text-sm text-muted" htmlFor="owner-name">
@@ -836,6 +848,8 @@ function ContactsScreen({
           <span className={`size-5 rounded-full ${training ? "bg-bg" : "bg-fg"}`} />
         </span>
       </button>
+
+      <FarolCloudPanel />
 
       <button type="button" className="mt-6 min-h-11 text-left text-sm text-muted underline" onClick={onHelp}>
         Ler de novo como o Farol funciona

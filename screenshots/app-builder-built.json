@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Farol",
+      "hasCanvas": false,
+      "bodyTextLen": 770,
+      "bodyTextHash": "fbe5875efa49a24e0a4ab9351c5afa31186328cfe710b0ba9df41386258f7345",
+      "bodyTextPrefix": "FAROL Um toque avisa, liga e grava neste celular. Para quem prec",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Farol",
+      "hasCanvas": false,
+      "bodyTextLen": 770,
+      "bodyTextHash": "fbe5875efa49a24e0a4ab9351c5afa31186328cfe710b0ba9df41386258f7345",
+      "bodyTextPrefix": "FAROL Um toque avisa, liga e grava neste celular. Para quem prec",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #140c0e;
+  --color-surface: #26181b;
+  --color-fg: #f6f0ea;
+  --color-muted: #b7a49c;
+  --color-signal: #e10600;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-fg);
+  }
+}
+
+/* Hold ring — 2s matches the press-and-hold timer in the app. */
+.hold-progress {
+  color: var(--color-signal);
+  stroke-dasharray: 578.05;
+  stroke-dashoffset: 578.05;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+
+.hold-progress.is-holding {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2s linear;
+}
+
+.sos-hit {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 150ms ease;
+}
+
+.sos-hit:active {
+  transform: scale(0.985);
+}
+
+.shell {
+  padding-top: max(1.5rem, env(safe-area-inset-top));
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+@keyframes farol-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.sos-copy {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rec-dot {
+  animation: farol-blink 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sos-hit,
+  .sos-hit:active,
+  .hold-progress.is-holding {
+    transition: none;
+    transform: none;
+  }
+
+  .hold-progress.is-holding {
+    transform: rotate(-90deg);
+    stroke-dashoffset: 0;
+  }
+
+  .rec-dot {
+    animation: none;
+  }
+}

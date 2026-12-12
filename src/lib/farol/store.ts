@@ -14,6 +14,11 @@ type FarolState = {
   setPoliceNumber: (value: string) => void;
   setTraining: (value: boolean) => void;
   setOnboarded: (value: boolean) => void;
+  replaceAll: (data: {
+    contacts: Contact[];
+    ownerName: string;
+    policeNumber: string;
+  }) => void;
 };
 
 export function five(contacts: Contact[] | undefined): Contact[] {
@@ -58,6 +63,15 @@ export const useFarol = create<FarolState>()(
         set({ policeNumber: policeNumber.replace(/\D/g, "").slice(0, 8) }),
       setTraining: (training) => set({ training }),
       setOnboarded: (onboarded) => set({ onboarded }),
+      replaceAll: (data) =>
+        set({
+          contacts: five(data.contacts).map((contact) => ({
+            name: contact.name.slice(0, 40),
+            phone: contact.phone.slice(0, 24),
+          })),
+          ownerName: data.ownerName.slice(0, 60),
+          policeNumber: data.policeNumber.replace(/\D/g, "").slice(0, 8),
+        }),
     }),
     {
       name: "farol-v1",
